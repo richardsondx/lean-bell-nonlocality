@@ -17,11 +17,14 @@ with two settings and real response values in [-1, 1]. The
 correlator of a pair of settings is the average of the product
 of the responses over the hidden variable. For this class
 this file proves the pointwise CHSH bound, that each
-correlator lies in [-1, 1], the CHSH bound |S| <= 2 for the
-model, and the deterministic GHZ sign obstruction for three
-parties: the product of the four triple products is 1, so no
-deterministic assignment gives the GHZ sign pattern
-(+1, +1, +1, -1).
+correlator lies in [-1, 1], and the CHSH bound |S| <= 2 for
+the model. The file also proves a deterministic sign
+obstruction over six sign values: for three parties with
+response values whose squares are 1, the product of the four
+triple products is 1, so no deterministic assignment gives
+the GHZ sign pattern (+1, +1, +1, -1). No three party local
+model is defined in this file, and the GHZ theorems are not
+about the finite local model class.
 
 The stated layer is the quantum side. The Tsirelson bound
 class, |S| <= 2 * sqrt 2 for quantum correlators, and the GHZ
@@ -32,17 +35,29 @@ in its docstring. No quantum state and no observable is built
 here. That layer is the GAP step.
 
 Mathlib holds one algebraic CHSH file,
-Mathlib/Algebra/Star/CHSH.lean, which proves the CHSH bound
-and the Tsirelson bound for tuples in ordered star rings. It
+Mathlib/Algebra/Star/CHSH.lean. In that file the CHSH bound
+holds for an IsCHSHTuple in a commutative ordered real
+algebra: the ring is a CommRing with a StarOrderedRing
+structure, an Algebra over the reals, and an IsOrderedModule
+structure over the reals. The Tsirelson bound in that file
+holds for general ordered star real algebras. An
+IsCHSHTuple is four self-adjoint involutions, with each A
+element commuting with each B element, and both Mathlib
+theorems need a term of it. Both Mathlib bounds are
+one-sided order inequalities. Neither is an absolute value
+bound. The Mathlib file
 holds no probability level local hidden variable model, no
 correlators as averages, and no GHZ or Mermin file. Physlib
 holds zero files in this field. The audit is in the expansion
 run workspace, file evidence/audit-v3.txt.
 
 The OpenRSI problem class this library records: Bell
-nonlocality, 12 Commons problems in the Bell subfield. Bell
-facets, CGLMP, Werner states, and sequential Bell tests are
-the field areas named in the audit notes. This file covers
+nonlocality, 12 Commons problems in the Bell subfield. The
+count and the field areas come from the Commons data file
+data/openrsi/data/commons_founding.json in the expansion
+run workspace: its Bell nonlocality subfield holds 12
+problems, and they cover Bell facets, CGLMP, Werner states,
+and sequential Bell tests. This file covers
 the CHSH and GHZ parts at the level above. GAP.md names each
 gap.
 
@@ -96,9 +111,11 @@ def chsh {Λ : Type*} [Fintype Λ] (M : LocalModel Λ) : ℝ :=
     - correlator M 1 1
 
 /-- A recorded schema form of the Tsirelson bound class.
-`QuantumCorr` is a parameter, a predicate on correlator
-functions that marks the ones a quantum model gives, for two
-outcome observables on a Hilbert space. The schema says each
+`QuantumCorr` is an unconstrained parameter, a predicate on
+correlator functions. Nothing in this file ties it to a
+quantum model. It is meant to mark the ones a quantum model
+gives, for two outcome observables on a Hilbert space, but
+the parameter can be any predicate at all. The schema says each
 quantum correlator function has CHSH value at most
 2 * sqrt 2 in absolute value. The Hilbert space observable
 layer itself is not built here. That layer is the GAP step.
@@ -112,18 +129,25 @@ def TsirelsonBoundStatement
     |E 0 0 + E 0 1 + E 1 0 - E 1 1| ≤ 2 * Real.sqrt 2
 
 /-- A recorded schema form of the GHZ quantum value class.
-`GHZRealizable` is a parameter, a predicate on triple
-correlator functions that marks the ones the three qubit GHZ
-state gives in the stated measurement class. The schema says
+`GHZRealizable` is an unconstrained parameter, a predicate
+on triple correlator functions. Nothing in this file ties it
+to a quantum model. It is meant to mark the ones the three
+qubit GHZ state gives, but the parameter can be any
+predicate at all. No measurement class is stated or built in
+this file. The schema says
 each such triple correlator function takes the sign pattern
 (+1, +1, +1, -1) at the settings (0, 0, 0), (0, 1, 1),
 (1, 0, 1), (1, 1, 0), and that its Mermin combination
 T 0 0 0 + T 0 1 1 + T 1 0 1 - T 1 1 0 equals 4. No quantum
 state is built here. That layer is the GAP step. This file
 does not prove this statement. Sources: Greenberger, Horne,
-and Zeilinger (1989) for the GHZ argument, and Mermin,
-What's wrong with these equations?, Physics Today 43 (1990)
-for the three party form and the value 4. -/
+and Zeilinger (1989) for the GHZ argument, Mermin, What's
+wrong with these elements of reality?, Physics Today 43
+(1990) for the GHZ argument in three party form, and Mermin,
+Extreme quantum entanglement in a superposition of
+macroscopically distinct states, Physical Review Letters 65
+(1990) for the Mermin inequality form and the value 4
+against the local value 2. -/
 def GHZQuantumStatement
     (GHZRealizable : (Fin 2 → Fin 2 → Fin 2 → ℝ) → Prop) :
     Prop :=
